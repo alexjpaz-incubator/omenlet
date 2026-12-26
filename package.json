@@ -1,0 +1,15 @@
+{
+  "name": "omenlet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An egg cooking log: a photo says what kind of egg it is and how well it turned out, you rate your mood and energy, and the Egg Oracle reads the day ahead. A PWA on Cloudflare Workers, D1 and R2.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply omenlet --local && wrangler dev --local",
+    "deploy": "node scripts/provision.mjs && wrangler d1 migrations apply omenlet --remote && wrangler deploy",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.1"
+  }
+}
