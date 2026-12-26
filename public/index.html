@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Omenlet</title>
+  <meta name="description" content="Your egg log: how each one turned out, how you felt, and what the Egg Oracle says about your day.">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161a18" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="offline" class="offline" hidden>You're offline. You can look, but not change anything.</div>
+  <main id="app" tabindex="-1"><p class="muted center">Loading…</p></main>
+  <nav id="bar" class="bar" hidden>
+    <button type="button" class="btn" data-oracle-today><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ball"/></svg>Egg Oracle</button>
+    <button type="button" class="btn primary" data-log>Log an egg</button>
+  </nav>
+
+  <dialog id="camera" aria-label="Camera">
+    <video id="camera-video" playsinline muted></video>
+    <button type="button" id="camera-tap" aria-label="Take the picture"><span class="target"></span></button>
+    <p id="camera-status" role="status"></p>
+    <button type="button" id="camera-other">Other ways</button>
+    <button type="button" id="camera-close" aria-label="Close camera">✕</button>
+  </dialog>
+  <!-- For when the live camera is missing or blocked. Two inputs, because some Android versions offer only the camera or only the gallery. -->
+  <input type="file" id="from-camera" accept="image/*" capture="environment" hidden>
+  <input type="file" id="from-gallery" accept="image/*" hidden>
+  <dialog id="source" class="sheet" aria-labelledby="source-title">
+    <h2 id="source-title">Log an egg</h2>
+    <p id="source-hint" class="muted"></p>
+    <button type="button" class="btn primary" data-source="from-camera">Take a photo</button>
+    <button type="button" class="btn" data-source="from-gallery">Choose a photo</button>
+    <button type="button" class="btn" data-no-photo>Log it without a photo</button>
+    <button type="button" class="link" data-close>Cancel</button>
+  </dialog>
+  <dialog id="edit" class="sheet" aria-labelledby="edit-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <svg hidden>
+    <!-- crystal-ball, from Material Design Icons (Apache 2.0) -->
+    <symbol id="ball" viewBox="0 0 24 24"><path fill="currentColor" d="M9.38,8.38L11.5,9.34L13.62,8.38L12.66,10.5L13.62,12.62L11.5,11.66L9.38,12.62L10.34,10.5L9.38,8.38M16.5,2.5L17.59,5.41L20.5,6.5L17.59,7.59L16.5,10.5L15.41,7.59L12.5,6.5L15.41,5.41L16.5,2.5M6,19H7V18A1,1 0 0,1 8,17H8.26C6,15.7 4.5,13.28 4.5,10.5A7.5,7.5 0 0,1 12,3C13.05,3 14.05,3.22 14.96,3.61L14.59,4.59L13.17,5.12C12.79,5.04 12.4,5 12,5A5.5,5.5 0 0,0 6.5,10.5A5.5,5.5 0 0,0 12,16C14.91,16 17.3,13.73 17.5,10.87L18.41,8.41L19.12,8.14C19.37,8.88 19.5,9.68 19.5,10.5C19.5,13.28 18,15.7 15.74,17H16A1,1 0 0,1 17,18V19H18A2,2 0 0,1 20,21V22H4V21A2,2 0 0,1 6,19Z"/></symbol>
+  </svg>
+</body>
+</html>
